@@ -1,0 +1,16 @@
+check,passed,detail
+"38 batches, 4 operators, 6 products, 12 factors",True,"38 batches, 4 operators, 6 products, 12 factors"
+No duplicate batch IDs (Line productivity),True,0 duplicates
+No duplicate batch IDs (Line downtime),True,0 duplicate keys
+Same batch IDs in both tables,True,0 IDs differ
+Every product ID exists in Products,True,0 unknown
+Downtime columns are exactly the factor IDs,True,"[1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]"
+No missing values in Line productivity,True,0 missing cells
+Excel time artefact found and handled,True,1 End Time cell(s) stored as 1900-01-01 datetime; clock time extracted
+Midnight-crossing batches handled,True,1 batch(es): [422148]
+All durations positive and plausible (< 6 h),True,"min 60, max 205 minutes"
+No negative excess time (no batch faster than its minimum),True,min excess 0
+Batch IDs are in clock order,True,batch IDs increase with date + start time (used for previous-batch features)
+Blank downtime rows correspond to zero-excess batches,True,3 batches with no downtime entries vs 3 batches with zero excess: blank = 0 minutes is supported
+Recorded downtime reconciles with excess time,True,"downtime - excess = 0 for 38/38 batches (total downtime 1388 min, total excess 1388 min)"
+Date field consistent with start time chain,False,"batch(es) [422148] start exactly 24 h after the previous batch ended: the Date appears to be the day the batch finished, not started. Duration is unaffected (computed from clock times); no feature uses the day of these batches"

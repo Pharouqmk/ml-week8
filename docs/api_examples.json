@@ -1,0 +1,25 @@
+{
+  "valid_600ml_product_only": {
+    "product": "CO-600"
+  },
+  "valid_2L_all_fields": {
+    "product": "CO-2L",
+    "operator": "Mac",
+    "planned_start_time": "22:55",
+    "production_date": "2024-09-02"
+  },
+  "valid_low_data_product": {
+    "product": "OR-600"
+  },
+  "invalid_unknown_product": {
+    "product": "XX-9"
+  },
+  "invalid_time": {
+    "product": "CO-600",
+    "planned_start_time": "25:99"
+  },
+  "invalid_leakage_field": {
+    "product": "CO-600",
+    "downtime_minutes": 40
+  }
+}

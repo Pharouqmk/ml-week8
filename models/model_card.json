@@ -1,0 +1,183 @@
+{
+  "model_name": "Linear Regression (A_min_batch_time)",
+  "version": "1.0.0",
+  "family": "linear",
+  "feature_set": "A_min_batch_time",
+  "task": "regression: predict actual batch duration (minutes) before production starts",
+  "target": "duration_min",
+  "features": {
+    "numeric": [
+      "min_batch_time"
+    ],
+    "categorical": []
+  },
+  "request_fields_required": [
+    "product"
+  ],
+  "request_fields_optional": [
+    "operator",
+    "planned_start_time",
+    "production_date"
+  ],
+  "allowed_products": {
+    "OR-600": {
+      "flavor": "Orange",
+      "size": "600 ml",
+      "min_batch_time": 60,
+      "training_batches": 1
+    },
+    "LE-600": {
+      "flavor": "Lemon lime",
+      "size": "600 ml",
+      "min_batch_time": 60,
+      "training_batches": 6
+    },
+    "CO-600": {
+      "flavor": "Cola",
+      "size": "600 ml",
+      "min_batch_time": 60,
+      "training_batches": 15
+    },
+    "DC-600": {
+      "flavor": "Diet Cola",
+      "size": "600 ml",
+      "min_batch_time": 60,
+      "training_batches": 4
+    },
+    "RB-600": {
+      "flavor": "Root Beer",
+      "size": "600 ml",
+      "min_batch_time": 60,
+      "training_batches": 7
+    },
+    "CO-2L": {
+      "flavor": "Cola",
+      "size": "2 L",
+      "min_batch_time": 98,
+      "training_batches": 5
+    }
+  },
+  "allowed_operators": [
+    "Charlie",
+    "Dee",
+    "Dennis",
+    "Mac"
+  ],
+  "interval": {
+    "level": 0.8,
+    "residual_low": -32.46181318681318,
+    "residual_high": 28.88543956043956,
+    "method": "10th and 90th percentile of cross-validated residuals (actual - predicted)"
+  },
+  "validation": {
+    "repeated_cv": {
+      "mae": 19.32878367429774,
+      "rmse": 23.684541162880755,
+      "r2": 0.35792865417291064,
+      "mae_sd": 0.6825175186981325,
+      "rmse_sd": 0.9052234909424584,
+      "r2_sd": 0.04965171540542987,
+      "mae_se": 2.2104199040289423
+    },
+    "leave_one_out": {
+      "mae": 19.207236842105264,
+      "rmse": 23.542086822830388,
+      "r2": 0.36650821777875575
+    },
+    "walk_forward": {
+      "mae": 24.107369832380556,
+      "rmse": 29.06723179738212,
+      "r2": 0.3581924646130419
+    },
+    "baselines_repeated_cv": {
+      "baseline_min_plus_mean_excess": {
+        "mae": 19.08469439728353,
+        "rmse": 23.581492328741668,
+        "r2": 0.36409853110876,
+        "mae_sd": 0.3552717664319404,
+        "rmse_sd": 0.5142806248472563,
+        "r2_sd": 0.02807359805755032,
+        "mae_se": 2.259283855638961
+      },
+      "baseline_mean_duration": {
+        "mae": 23.293661573288055,
+        "rmse": 30.570479933978326,
+        "r2": -0.06865078968529247,
+        "mae_sd": 0.5352725399395021,
+        "rmse_sd": 0.6390014962305683,
+        "r2_sd": 0.04526489349063888,
+        "mae_se": 3.234338008844734
+      },
+      "baseline_min_batch_time": {
+        "mae": 36.52631578947368,
+        "rmse": 43.073376806023504,
+        "r2": -1.1206495858557717,
+        "mae_sd": 7.290014651212246e-15,
+        "rmse_sd": 7.290014651212246e-15,
+        "r2_sd": 4.556259157007654e-16,
+        "mae_se": 3.752995359822171
+      }
+    },
+    "paired_vs_baselines": {
+      "baseline_min_plus_mean_excess": {
+        "mean_gain_min": -0.2440892770142078,
+        "ci95_low": -2.6795762145002886,
+        "ci95_high": 1.9238569763703932,
+        "wilcoxon_p": 0.9087138711838634,
+        "batches_model_better": 21,
+        "batches_baseline_better": 17,
+        "n": 38
+      },
+      "baseline_mean_duration": {
+        "mean_gain_min": 3.96487789899032,
+        "ci95_low": -0.43177096102685053,
+        "ci95_high": 8.864069033858565,
+        "wilcoxon_p": 0.19414955097454367,
+        "batches_model_better": 21,
+        "batches_baseline_better": 17,
+        "n": 38
+      },
+      "baseline_min_batch_time": {
+        "mean_gain_min": 17.197532115175942,
+        "ci95_low": 9.616262547034033,
+        "ci95_high": 24.262909498385845,
+        "wilcoxon_p": 0.0004704662787844427,
+        "batches_model_better": 30,
+        "batches_baseline_better": 8,
+        "n": 38
+      },
+      "best_ml_vs_selected": {
+        "mean_gain_min": 0.09492154807638797,
+        "ci95_low": -0.3924351281611989,
+        "ci95_high": 0.6243359523209387,
+        "wilcoxon_p": 0.9771326756163035,
+        "batches_model_better": 19,
+        "batches_baseline_better": 19,
+        "n": 38
+      }
+    }
+  },
+  "training": {
+    "n_batches": 38,
+    "date_range": [
+      "2024-08-29",
+      "2024-09-03"
+    ],
+    "fit_on": "all 38 batches (no hold-out is possible at this size)"
+  },
+  "limitations": [
+    "Only 38 batches from 29 Aug - 3 Sep 2024: results are indicative, not conclusive.",
+    "Only 5 batches of the 2 L product and 1 of OR-600: size/product effects rest on very few batches.",
+    "The model mainly learns bottle size (minimum batch time); operator, schedule and history features did not improve cross-validated error.",
+    "About 36% of actual production time is downtime (equipment, inventory, operator events) that is recorded only after the batch and cannot be known in advance.",
+    "Operators handled different products, so operator coefficients are confounded and must not be read as performance."
+  ],
+  "disclaimer": "Educational proof of concept trained on 38 batches from one 6-day period (29 Aug - 3 Sep 2024). Not validated for production use. Use only as a rough planning estimate; do not use it to judge individual operators.",
+  "created_utc": "2026-12-17T11:22:34+00:00",
+  "libraries": {
+    "python": "3.13.18",
+    "scikit-learn": "1.6.1",
+    "pandas": "2.2.3",
+    "numpy": "2.4.6"
+  }
+}

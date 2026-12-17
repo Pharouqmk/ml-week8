@@ -1,0 +1,62 @@
+batch,factor,downtime_min,factor_description,operator_error,product,operator
+422111,2,60.0,Batch change,Yes,OR-600,Mac
+422111,7,15.0,Machine failure,No,OR-600,Mac
+422112,2,20.0,Batch change,Yes,LE-600,Mac
+422112,8,20.0,Batch coding error,Yes,LE-600,Mac
+422113,2,50.0,Batch change,Yes,LE-600,Mac
+422114,4,25.0,Inventory shortage,No,LE-600,Mac
+422114,6,15.0,Machine adjustment,Yes,LE-600,Mac
+422115,10,24.0,Calibration error,Yes,LE-600,Charlie
+422117,2,10.0,Batch change,Yes,LE-600,Charlie
+422117,6,5.0,Machine adjustment,Yes,LE-600,Charlie
+422118,6,14.0,Machine adjustment,Yes,CO-600,Dee
+422118,7,16.0,Machine failure,No,CO-600,Dee
+422118,11,10.0,Label switch,Yes,CO-600,Dee
+422118,12,20.0,Other,No,CO-600,Dee
+422119,4,25.0,Inventory shortage,No,CO-600,Dee
+422120,4,20.0,Inventory shortage,No,CO-600,Dee
+422120,5,15.0,Product spill,Yes,CO-600,Dee
+422120,9,17.0,Conveyor belt jam,No,CO-600,Dee
+422121,7,15.0,Machine failure,No,CO-600,Dennis
+422122,7,25.0,Machine failure,No,CO-600,Dennis
+422123,4,43.0,Inventory shortage,No,CO-600,Dennis
+422123,7,30.0,Machine failure,No,CO-600,Dennis
+422124,5,20.0,Product spill,Yes,CO-600,Dennis
+422124,6,20.0,Machine adjustment,Yes,CO-600,Dennis
+422125,11,10.0,Label switch,Yes,CO-600,Charlie
+422125,12,10.0,Other,No,CO-600,Charlie
+422126,8,44.0,Batch coding error,Yes,CO-600,Charlie
+422127,6,23.0,Machine adjustment,Yes,CO-600,Charlie
+422128,5,22.0,Product spill,Yes,CO-600,Charlie
+422128,7,30.0,Machine failure,No,CO-600,Charlie
+422129,12,15.0,Other,No,CO-600,Charlie
+422130,2,20.0,Batch change,Yes,CO-600,Dee
+422131,4,20.0,Inventory shortage,No,CO-600,Dee
+422131,10,10.0,Calibration error,Yes,CO-600,Dee
+422133,7,20.0,Machine failure,No,DC-600,Dee
+422134,7,30.0,Machine failure,No,DC-600,Mac
+422134,8,20.0,Batch coding error,Yes,DC-600,Mac
+422135,4,30.0,Inventory shortage,No,DC-600,Mac
+422135,12,15.0,Other,No,DC-600,Mac
+422137,8,30.0,Batch coding error,Yes,RB-600,Dee
+422137,10,15.0,Calibration error,Yes,RB-600,Dee
+422138,3,20.0,Labeling error,No,RB-600,Dee
+422139,4,20.0,Inventory shortage,No,RB-600,Dee
+422139,6,15.0,Machine adjustment,Yes,RB-600,Dee
+422140,6,50.0,Machine adjustment,Yes,RB-600,Dee
+422140,11,13.0,Label switch,Yes,RB-600,Dee
+422141,12,7.0,Other,No,RB-600,Dennis
+422142,6,30.0,Machine adjustment,Yes,RB-600,Dennis
+422143,6,40.0,Machine adjustment,Yes,RB-600,Dennis
+422143,7,18.0,Machine failure,No,RB-600,Dennis
+422144,6,30.0,Machine adjustment,Yes,CO-2L,Dennis
+422144,8,24.0,Batch coding error,Yes,CO-2L,Dennis
+422145,3,22.0,Labeling error,No,CO-2L,Charlie
+422146,6,30.0,Machine adjustment,Yes,CO-2L,Charlie
+422146,7,25.0,Machine failure,No,CO-2L,Charlie
+422146,12,7.0,Other,No,CO-2L,Charlie
+422147,4,17.0,Inventory shortage,No,CO-2L,Charlie
+422147,6,60.0,Machine adjustment,Yes,CO-2L,Charlie
+422147,7,30.0,Machine failure,No,CO-2L,Charlie
+422148,4,25.0,Inventory shortage,No,CO-2L,Mac
+422148,8,7.0,Batch coding error,Yes,CO-2L,Mac

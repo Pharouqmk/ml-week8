@@ -1,0 +1,84 @@
+{
+  "feature_decisions": [
+    [
+      "min_batch_time",
+      "INCLUDE (sets A-D)",
+      "Standard time for the product, known before production. Also encodes bottle size: 60 min = 600 ml, 98 min = 2 L (perfectly collinear with size)."
+    ],
+    [
+      "size / size_litres",
+      "EXCLUDE",
+      "Redundant: identical to min_batch_time in this data (every 600 ml product is 60 min, the only 2 L product is 98 min)."
+    ],
+    [
+      "flavor",
+      "EXCLUDE",
+      "5 flavours over 38 batches (Orange has 1 batch); flavour adds no information beyond product and cannot be estimated reliably. Tested in the notebook ablation."
+    ],
+    [
+      "product",
+      "EXCLUDE (as ID)",
+      "Six levels, one with a single batch; its measurable effect is already carried by min_batch_time. Used for grouping and reporting only."
+    ],
+    [
+      "operator",
+      "INCLUDE (sets B-D)",
+      "Rostered before the batch. Confounded with product (e.g. Mac never ran CO-600) so any effect is not a performance judgement of the person."
+    ],
+    [
+      "start_hour",
+      "INCLUDE (sets C-D)",
+      "Planned start time of day, known in advance (captures shift / fatigue patterns if any)."
+    ],
+    [
+      "is_weekend",
+      "INCLUDE (sets C-D)",
+      "Known from the production date. Day-of-week as a number is not used (only 5 distinct dates)."
+    ],
+    [
+      "changeover",
+      "INCLUDE (set D)",
+      "1 when the product differs from the previous batch; known from the production plan. Needs line context, so not deployable via the API."
+    ],
+    [
+      "run_position",
+      "INCLUDE (set D)",
+      "Position of the batch inside a run of the same product (1 = first). Known from the plan. Needs line context."
+    ],
+    [
+      "operator_handover",
+      "INCLUDE (set D)",
+      "1 when the operator differs from the previous batch. Known from the roster. Needs line context."
+    ],
+    [
+      "prev_batch_excess_min",
+      "INCLUDE (set D)",
+      "Excess minutes of the previous batch: known the moment the next batch starts (0 for the first batch). Needs line context."
+    ],
+    [
+      "batch (ID)",
+      "EXCLUDE",
+      "Sequential identifier = a proxy for calendar time. It has no causal meaning and would not generalise."
+    ],
+    [
+      "date",
+      "EXCLUDE",
+      "Only 5 dates; would let a model memorise days. is_weekend keeps the useful part."
+    ],
+    [
+      "end_time / duration_min",
+      "EXCLUDE (target / leakage)",
+      "duration_min is the target; end time is only known after the batch finishes."
+    ],
+    [
+      "excess_min / efficiency_pct",
+      "EXCLUDE (leakage)",
+      "Computed from the target."
+    ],
+    [
+      "downtime minutes (any factor, total, operator-error)",
+      "EXCLUDE (leakage)",
+      "Recorded after the batch. In this data excess_min equals recorded downtime for all 38 batches, so duration = min_batch_time + downtime exactly: a model that sees downtime is not predicting, it is subtracting."
+    ]
+  ]
+}
