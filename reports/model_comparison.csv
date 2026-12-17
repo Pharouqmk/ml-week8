@@ -1,0 +1,24 @@
+candidate,kind,family,feature_set,deployable,cv_mae,cv_mae_sd,cv_mae_se,cv_rmse,cv_r2,loo_mae,loo_rmse,loo_r2,walk_mae,walk_rmse,walk_r2,selected
+baseline_min_plus_mean_excess,baseline,baseline_min_plus_mean_excess,min_batch_time only,True,19.0847,0.3553,2.2593,23.5815,0.3641,19.0555,23.4456,0.3717,20.3882,26.0676,0.4838,False
+ridge__A_min_batch_time,model,ridge,A_min_batch_time,True,19.2339,0.6187,2.2122,23.6007,0.3626,19.1815,23.4871,0.3695,23.9809,29.1595,0.3541,False
+linear__A_min_batch_time,model,linear,A_min_batch_time,True,19.3288,0.6825,2.2104,23.6845,0.3579,19.2072,23.5421,0.3665,24.1074,29.0672,0.3582,True
+xgb__A_min_batch_time,model,xgb,A_min_batch_time,True,19.6773,0.9285,2.2682,24.5099,0.3106,19.1813,23.4832,0.3697,26.2353,32.8127,0.1821,False
+ridge__C_plus_schedule,model,ridge,C_plus_schedule,True,19.9516,0.6397,2.3419,24.8369,0.2942,19.3146,24.2995,0.3251,25.0677,30.4469,0.2958,False
+ridge__B_plus_operator,model,ridge,B_plus_operator,True,19.9707,0.7291,2.4102,25.0289,0.2832,19.6749,24.6983,0.3028,24.4101,30.7432,0.282,False
+xgb__B_plus_operator,model,xgb,B_plus_operator,True,20.1116,1.2338,2.5538,26.0448,0.2198,18.9912,24.432,0.3177,27.8924,35.7646,0.0284,False
+xgb__C_plus_schedule,model,xgb,C_plus_schedule,True,20.2691,1.396,2.4437,25.9188,0.2276,19.0249,24.1957,0.3308,23.4012,32.572,0.1941,False
+rf__A_min_batch_time,model,rf,A_min_batch_time,True,20.4869,0.7623,2.6298,26.2651,0.2095,19.4724,24.6076,0.3079,26.3214,35.6619,0.0339,False
+linear__B_plus_operator,model,linear,B_plus_operator,True,20.5397,0.8361,2.5091,25.9614,0.2286,20.0585,25.3523,0.2653,25.3332,31.631,0.24,False
+ridge__D_plus_history,model,ridge,D_plus_history,False,20.5501,1.2238,2.2503,25.2624,0.2689,19.7671,24.242,0.3283,24.9268,30.1252,0.3106,False
+xgb__D_plus_history,model,xgb,D_plus_history,False,20.5806,1.5397,2.688,27.1231,0.1542,19.2115,25.4453,0.2599,25.4557,34.9669,0.0712,False
+rf__D_plus_history,model,rf,D_plus_history,False,21.1003,1.1641,2.8621,27.8984,0.1071,19.8667,25.9262,0.2317,26.8073,38.1562,-0.1059,False
+tree__A_min_batch_time,model,tree,A_min_batch_time,True,21.106,1.1281,2.494,26.9193,0.167,19.2072,23.5421,0.3665,28.478,38.0475,-0.0996,False
+rf__B_plus_operator,model,rf,B_plus_operator,True,21.1251,1.1013,2.8517,27.7572,0.1161,19.3934,25.6022,0.2508,28.1237,38.4357,-0.1222,False
+rf__C_plus_schedule,model,rf,C_plus_schedule,True,21.1672,1.1877,2.7361,27.4612,0.1348,19.6941,25.3465,0.2657,26.4606,37.3909,-0.062,False
+linear__C_plus_schedule,model,linear,C_plus_schedule,True,21.2204,1.0507,2.5398,26.8192,0.176,20.3203,25.964,0.2295,26.5763,32.1134,0.2166,False
+tree__B_plus_operator,model,tree,B_plus_operator,True,21.5312,1.2593,2.7381,28.4913,0.0658,18.4119,24.0822,0.3371,30.1079,40.6899,-0.2577,False
+linear__D_plus_history,model,linear,D_plus_history,False,22.3056,1.3248,2.3108,27.4191,0.1381,20.8535,25.5475,0.254,30.9036,35.8204,0.0253,False
+tree__C_plus_schedule,model,tree,C_plus_schedule,True,22.8606,1.7098,2.414,29.1905,0.0201,21.1513,25.796,0.2394,29.1974,41.3793,-0.3007,False
+baseline_mean_duration,baseline,baseline_mean_duration,min_batch_time only,True,23.2937,0.5353,3.2343,30.5705,-0.0687,23.138,30.3778,-0.0548,28.4776,38.0473,-0.0996,False
+tree__D_plus_history,model,tree,D_plus_history,False,24.369,1.6446,2.6447,31.4903,-0.1409,21.9487,27.0746,0.1621,30.9142,43.2801,-0.4229,False
+baseline_min_batch_time,baseline,baseline_min_batch_time,min_batch_time only,True,36.5263,0.0,3.753,43.0734,-1.1206,36.5263,43.0734,-1.1206,37.7778,45.6277,-0.5814,False

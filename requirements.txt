@@ -1,0 +1,16 @@
+# Python 3.10+
+pandas>=2.0
+numpy>=1.24
+scipy>=1.10
+scikit-learn>=1.4
+xgboost>=2.0
+mlflow>=3.0            # log_model(name=...) is the MLflow 3 signature
+fastapi>=0.110
+uvicorn[standard]>=0.29
+pydantic>=2.5
+httpx>=0.27            # needed by fastapi.testclient
+joblib>=1.3
+openpyxl>=3.1          # reads the .xlsx workbook
+matplotlib>=3.7
+seaborn>=0.13
+pytest>=8.0

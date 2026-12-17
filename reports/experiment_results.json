@@ -1,0 +1,1086 @@
+{
+  "n": 38,
+  "validation": {
+    "n_splits": 5,
+    "n_repeats": 20,
+    "walk_forward_start_batch": 21
+  },
+  "xgboost_included": true,
+  "selected": "linear__A_min_batch_time",
+  "selection": {
+    "best_cv_mae_model": "ridge__A_min_batch_time",
+    "best_cv_mae": 19.233862126221354,
+    "one_se_limit": 21.44604878642766,
+    "eligible": [
+      "linear__A_min_batch_time",
+      "ridge__A_min_batch_time",
+      "tree__A_min_batch_time",
+      "rf__A_min_batch_time",
+      "xgb__A_min_batch_time",
+      "linear__B_plus_operator",
+      "ridge__B_plus_operator",
+      "rf__B_plus_operator",
+      "xgb__B_plus_operator",
+      "linear__C_plus_schedule",
+      "ridge__C_plus_schedule",
+      "rf__C_plus_schedule",
+      "xgb__C_plus_schedule"
+    ]
+  },
+  "paired": {
+    "baseline_min_plus_mean_excess": {
+      "mean_gain_min": -0.2440892770142078,
+      "ci95_low": -2.6795762145002886,
+      "ci95_high": 1.9238569763703932,
+      "wilcoxon_p": 0.9087138711838634,
+      "batches_model_better": 21,
+      "batches_baseline_better": 17,
+      "n": 38
+    },
+    "baseline_mean_duration": {
+      "mean_gain_min": 3.96487789899032,
+      "ci95_low": -0.43177096102685053,
+      "ci95_high": 8.864069033858565,
+      "wilcoxon_p": 0.19414955097454367,
+      "batches_model_better": 21,
+      "batches_baseline_better": 17,
+      "n": 38
+    },
+    "baseline_min_batch_time": {
+      "mean_gain_min": 17.197532115175942,
+      "ci95_low": 9.616262547034033,
+      "ci95_high": 24.262909498385845,
+      "wilcoxon_p": 0.0004704662787844427,
+      "batches_model_better": 30,
+      "batches_baseline_better": 8,
+      "n": 38
+    },
+    "best_ml_vs_selected": {
+      "mean_gain_min": 0.09492154807638797,
+      "ci95_low": -0.3924351281611989,
+      "ci95_high": 0.6243359523209387,
+      "wilcoxon_p": 0.9771326756163035,
+      "batches_model_better": 19,
+      "batches_baseline_better": 19,
+      "n": 38
+    }
+  },
+  "mlflow_final_run_id": "78adc7e396c44a34924263f82435f97c",
+  "candidates": {
+    "baseline_mean_duration": {
+      "kind": "baseline",
+      "family": "baseline_mean_duration",
+      "feature_set": "min_batch_time only",
+      "deployable": true,
+      "description": "Predict the average training duration",
+      "features": [
+        "min_batch_time"
+      ],
+      "cv": {
+        "mae": 23.293661573288055,
+        "rmse": 30.570479933978326,
+        "r2": -0.06865078968529247,
+        "mae_sd": 0.5352725399395021,
+        "rmse_sd": 0.6390014962305683,
+        "r2_sd": 0.04526489349063888,
+        "mae_se": 3.234338008844734
+      },
+      "loo": {
+        "mae": 23.137980085348506,
+        "rmse": 30.377801283351808,
+        "r2": -0.05478451424397357
+      },
+      "walk": {
+        "mae": 28.47759566044952,
+        "rmse": 38.04725286574481,
+        "r2": -0.09962365425973485
+      }
+    },
+    "baseline_min_batch_time": {
+      "kind": "baseline",
+      "family": "baseline_min_batch_time",
+      "feature_set": "min_batch_time only",
+      "deployable": true,
+      "description": "Predict the minimum batch time (assumes no downtime)",
+      "features": [
+        "min_batch_time"
+      ],
+      "cv": {
+        "mae": 36.52631578947368,
+        "rmse": 43.073376806023504,
+        "r2": -1.1206495858557717,
+        "mae_sd": 7.290014651212246e-15,
+        "rmse_sd": 7.290014651212246e-15,
+        "r2_sd": 4.556259157007654e-16,
+        "mae_se": 3.752995359822171
+      },
+      "loo": {
+        "mae": 36.526315789473685,
+        "rmse": 43.07337680602351,
+        "r2": -1.1206495858557712
+      },
+      "walk": {
+        "mae": 37.77777777777778,
+        "rmse": 45.62772061903694,
+        "r2": -0.5814483457123565
+      }
+    },
+    "baseline_min_plus_mean_excess": {
+      "kind": "baseline",
+      "family": "baseline_min_plus_mean_excess",
+      "feature_set": "min_batch_time only",
+      "deployable": true,
+      "description": "Minimum batch time + average training excess",
+      "features": [
+        "min_batch_time"
+      ],
+      "cv": {
+        "mae": 19.08469439728353,
+        "rmse": 23.581492328741668,
+        "r2": 0.36409853110876,
+        "mae_sd": 0.3552717664319404,
+        "rmse_sd": 0.5142806248472563,
+        "r2_sd": 0.02807359805755032,
+        "mae_se": 2.259283855638961
+      },
+      "loo": {
+        "mae": 19.055476529160742,
+        "rmse": 23.445568187625856,
+        "r2": 0.3716919912540164
+      },
+      "walk": {
+        "mae": 20.38818229750675,
+        "rmse": 26.06755026312678,
+        "r2": 0.4838238866909378
+      }
+    },
+    "linear__A_min_batch_time": {
+      "kind": "model",
+      "family": "linear",
+      "feature_set": "A_min_batch_time",
+      "deployable": true,
+      "description": "Linear Regression on A_min_batch_time",
+      "features": [
+        "min_batch_time"
+      ],
+      "cv": {
+        "mae": 19.32878367429774,
+        "rmse": 23.684541162880755,
+        "r2": 0.35792865417291064,
+        "mae_sd": 0.6825175186981325,
+        "rmse_sd": 0.9052234909424584,
+        "r2_sd": 0.04965171540542987,
+        "mae_se": 2.2104199040289423
+      },
+      "loo": {
+        "mae": 19.207236842105264,
+        "rmse": 23.542086822830388,
+        "r2": 0.36650821777875575
+      },
+      "walk": {
+        "mae": 24.107369832380556,
+        "rmse": 29.06723179738212,
+        "r2": 0.3581924646130419
+      }
+    },
+    "ridge__A_min_batch_time": {
+      "kind": "model",
+      "family": "ridge",
+      "feature_set": "A_min_batch_time",
+      "deployable": true,
+      "description": "Ridge Regression on A_min_batch_time",
+      "features": [
+        "min_batch_time"
+      ],
+      "cv": {
+        "mae": 19.233862126221354,
+        "rmse": 23.60069570906863,
+        "r2": 0.36261205272120667,
+        "mae_sd": 0.6186643795154184,
+        "rmse_sd": 0.8244260273519529,
+        "r2_sd": 0.04501800980249785,
+        "mae_se": 2.2121866602063056
+      },
+      "loo": {
+        "mae": 19.181496710526314,
+        "rmse": 23.48705713591625,
+        "r2": 0.36946633368692294
+      },
+      "walk": {
+        "mae": 23.980850934805797,
+        "rmse": 29.15945432205565,
+        "r2": 0.3541134379439188
+      }
+    },
+    "tree__A_min_batch_time": {
+      "kind": "model",
+      "family": "tree",
+      "feature_set": "A_min_batch_time",
+      "deployable": true,
+      "description": "Decision Tree on A_min_batch_time",
+      "features": [
+        "min_batch_time"
+      ],
+      "cv": {
+        "mae": 21.106030493762667,
+        "rmse": 26.91933795274654,
+        "r2": 0.16697946591842763,
+        "mae_sd": 1.1280741755607626,
+        "rmse_sd": 2.088310184325397,
+        "r2_sd": 0.12932109454535015,
+        "mae_se": 2.493952692540981
+      },
+      "loo": {
+        "mae": 19.207236842105264,
+        "rmse": 23.542086822830388,
+        "r2": 0.36650821777875575
+      },
+      "walk": {
+        "mae": 28.477971035824893,
+        "rmse": 38.04754141272555,
+        "r2": -0.09964033321890575
+      }
+    },
+    "rf__A_min_batch_time": {
+      "kind": "model",
+      "family": "rf",
+      "feature_set": "A_min_batch_time",
+      "deployable": true,
+      "description": "Random Forest on A_min_batch_time",
+      "features": [
+        "min_batch_time"
+      ],
+      "cv": {
+        "mae": 20.486899543284423,
+        "rmse": 26.26505225281868,
+        "r2": 0.20953700369724024,
+        "mae_sd": 0.7623138404042481,
+        "rmse_sd": 1.3408548135555463,
+        "r2_sd": 0.08140216764614791,
+        "mae_se": 2.629768676347216
+      },
+      "loo": {
+        "mae": 19.4723569901348,
+        "rmse": 24.60757281293485,
+        "r2": 0.3078684777111107
+      },
+      "walk": {
+        "mae": 26.321435884096925,
+        "rmse": 35.66189582873782,
+        "r2": 0.03393506693975956
+      }
+    },
+    "xgb__A_min_batch_time": {
+      "kind": "model",
+      "family": "xgb",
+      "feature_set": "A_min_batch_time",
+      "deployable": true,
+      "description": "XGBoost on A_min_batch_time",
+      "features": [
+        "min_batch_time"
+      ],
+      "cv": {
+        "mae": 19.677265709324885,
+        "rmse": 24.509920348826615,
+        "r2": 0.31064399294426454,
+        "mae_sd": 0.9284709211672398,
+        "rmse_sd": 1.5788733526735428,
+        "r2_sd": 0.09110671512803513,
+        "mae_se": 2.268231018150629
+      },
+      "loo": {
+        "mae": 19.181317981920746,
+        "rmse": 23.483248768434155,
+        "r2": 0.36967079601820163
+      },
+      "walk": {
+        "mae": 26.23525873819987,
+        "rmse": 32.81268549849847,
+        "r2": 0.1821361439390322
+      }
+    },
+    "linear__B_plus_operator": {
+      "kind": "model",
+      "family": "linear",
+      "feature_set": "B_plus_operator",
+      "deployable": true,
+      "description": "Linear Regression on B_plus_operator",
+      "features": [
+        "min_batch_time",
+        "operator"
+      ],
+      "cv": {
+        "mae": 20.53965502322603,
+        "rmse": 25.961419009264706,
+        "r2": 0.2286141785196901,
+        "mae_sd": 0.8360631559271224,
+        "rmse_sd": 0.9599530136463763,
+        "r2_sd": 0.05787406518960058,
+        "mae_se": 2.509121628650256
+      },
+      "loo": {
+        "mae": 20.058495453621013,
+        "rmse": 25.352267773335317,
+        "r2": 0.2653428698435446
+      },
+      "walk": {
+        "mae": 25.333190484147778,
+        "rmse": 31.630963300869773,
+        "r2": 0.2399847607977098
+      }
+    },
+    "ridge__B_plus_operator": {
+      "kind": "model",
+      "family": "ridge",
+      "feature_set": "B_plus_operator",
+      "deployable": true,
+      "description": "Ridge Regression on B_plus_operator",
+      "features": [
+        "min_batch_time",
+        "operator"
+      ],
+      "cv": {
+        "mae": 19.970655321940875,
+        "rmse": 25.02889415730754,
+        "r2": 0.2831842126079379,
+        "mae_sd": 0.7291151737922708,
+        "rmse_sd": 0.8478385772624948,
+        "r2_sd": 0.04945882267055262,
+        "mae_se": 2.410180719668292
+      },
+      "loo": {
+        "mae": 19.674851692147172,
+        "rmse": 24.698255691956078,
+        "r2": 0.30275784545165807
+      },
+      "walk": {
+        "mae": 24.41007405973276,
+        "rmse": 30.743218915297614,
+        "r2": 0.282046794103206
+      }
+    },
+    "tree__B_plus_operator": {
+      "kind": "model",
+      "family": "tree",
+      "feature_set": "B_plus_operator",
+      "deployable": true,
+      "description": "Decision Tree on B_plus_operator",
+      "features": [
+        "min_batch_time",
+        "operator"
+      ],
+      "cv": {
+        "mae": 21.531181375276773,
+        "rmse": 28.49129838412473,
+        "r2": 0.06576671145097755,
+        "mae_sd": 1.2592823970505882,
+        "rmse_sd": 2.4254709801497993,
+        "r2_sd": 0.15973835425209237,
+        "mae_se": 2.738068129096974
+      },
+      "loo": {
+        "mae": 18.411852595289126,
+        "rmse": 24.082169315537293,
+        "r2": 0.3371087562433942
+      },
+      "walk": {
+        "mae": 30.107870370370367,
+        "rmse": 40.68988501594885,
+        "r2": -0.25768067889097335
+      }
+    },
+    "rf__B_plus_operator": {
+      "kind": "model",
+      "family": "rf",
+      "feature_set": "B_plus_operator",
+      "deployable": true,
+      "description": "Random Forest on B_plus_operator",
+      "features": [
+        "min_batch_time",
+        "operator"
+      ],
+      "cv": {
+        "mae": 21.12507748918074,
+        "rmse": 27.757155980181466,
+        "r2": 0.11605536483174372,
+        "mae_sd": 1.1013227136127748,
+        "rmse_sd": 1.7431241946004614,
+        "r2_sd": 0.11400524095466456,
+        "mae_se": 2.851727305082151
+      },
+      "loo": {
+        "mae": 19.393385967846687,
+        "rmse": 25.602161481027025,
+        "r2": 0.25078867001218763
+      },
+      "walk": {
+        "mae": 28.12370603696363,
+        "rmse": 38.435677337343634,
+        "r2": -0.12219038077511124
+      }
+    },
+    "xgb__B_plus_operator": {
+      "kind": "model",
+      "family": "xgb",
+      "feature_set": "B_plus_operator",
+      "deployable": true,
+      "description": "XGBoost on B_plus_operator",
+      "features": [
+        "min_batch_time",
+        "operator"
+      ],
+      "cv": {
+        "mae": 20.11159272444876,
+        "rmse": 26.04475986397561,
+        "r2": 0.21984730172073225,
+        "mae_sd": 1.2338235008992227,
+        "rmse_sd": 2.105423534466004,
+        "r2_sd": 0.13225820297543775,
+        "mae_se": 2.553778725520436
+      },
+      "loo": {
+        "mae": 18.991241254304583,
+        "rmse": 24.4319629267691,
+        "r2": 0.31771190602515853
+      },
+      "walk": {
+        "mae": 27.892408159044052,
+        "rmse": 35.764628819424956,
+        "r2": 0.02836106757923862
+      }
+    },
+    "linear__C_plus_schedule": {
+      "kind": "model",
+      "family": "linear",
+      "feature_set": "C_plus_schedule",
+      "deployable": true,
+      "description": "Linear Regression on C_plus_schedule",
+      "features": [
+        "min_batch_time",
+        "start_hour",
+        "is_weekend",
+        "operator"
+      ],
+      "cv": {
+        "mae": 21.22038497018693,
+        "rmse": 26.819245515799274,
+        "r2": 0.17597621628624988,
+        "mae_sd": 1.0506921642890568,
+        "rmse_sd": 1.318183876384095,
+        "r2_sd": 0.08155931569963745,
+        "mae_se": 2.5398270353428885
+      },
+      "loo": {
+        "mae": 20.320280506281303,
+        "rmse": 25.963979743266783,
+        "r2": 0.22946282794882966
+      },
+      "walk": {
+        "mae": 26.57627069866234,
+        "rmse": 32.11337498404221,
+        "r2": 0.2166256181810119
+      }
+    },
+    "ridge__C_plus_schedule": {
+      "kind": "model",
+      "family": "ridge",
+      "feature_set": "C_plus_schedule",
+      "deployable": true,
+      "description": "Ridge Regression on C_plus_schedule",
+      "features": [
+        "min_batch_time",
+        "start_hour",
+        "is_weekend",
+        "operator"
+      ],
+      "cv": {
+        "mae": 19.951598576532472,
+        "rmse": 24.8368755159115,
+        "r2": 0.29417652491361956,
+        "mae_sd": 0.6397093171399153,
+        "rmse_sd": 0.8214763035224957,
+        "r2_sd": 0.04708189080108152,
+        "mae_se": 2.3418627625403765
+      },
+      "loo": {
+        "mae": 19.314629171375564,
+        "rmse": 24.299477632281484,
+        "r2": 0.32509142402976543
+      },
+      "walk": {
+        "mae": 25.067711279280328,
+        "rmse": 30.446862163721754,
+        "r2": 0.29582184836680947
+      }
+    },
+    "tree__C_plus_schedule": {
+      "kind": "model",
+      "family": "tree",
+      "feature_set": "C_plus_schedule",
+      "deployable": true,
+      "description": "Decision Tree on C_plus_schedule",
+      "features": [
+        "min_batch_time",
+        "start_hour",
+        "is_weekend",
+        "operator"
+      ],
+      "cv": {
+        "mae": 22.860554115969173,
+        "rmse": 29.19045075321646,
+        "r2": 0.02008524618657631,
+        "mae_sd": 1.7098087391555137,
+        "rmse_sd": 2.3454936104502,
+        "r2_sd": 0.1574110706007533,
+        "mae_se": 2.4140491233385264
+      },
+      "loo": {
+        "mae": 21.151334217897684,
+        "rmse": 25.79595033709878,
+        "r2": 0.2394038272890079
+      },
+      "walk": {
+        "mae": 29.197420634920636,
+        "rmse": 41.379328570050085,
+        "r2": -0.30066167253320963
+      }
+    },
+    "rf__C_plus_schedule": {
+      "kind": "model",
+      "family": "rf",
+      "feature_set": "C_plus_schedule",
+      "deployable": true,
+      "description": "Random Forest on C_plus_schedule",
+      "features": [
+        "min_batch_time",
+        "start_hour",
+        "is_weekend",
+        "operator"
+      ],
+      "cv": {
+        "mae": 21.167223530204314,
+        "rmse": 27.461243873625,
+        "r2": 0.13483183560916878,
+        "mae_sd": 1.1877297598073158,
+        "rmse_sd": 1.7165373602299818,
+        "r2_sd": 0.11088749652671764,
+        "mae_se": 2.7361296112003655
+      },
+      "loo": {
+        "mae": 19.694146530874956,
+        "rmse": 25.346468308982665,
+        "r2": 0.2656789447506497
+      },
+      "walk": {
+        "mae": 26.460585345981187,
+        "rmse": 37.39093384953558,
+        "r2": -0.06201362316535386
+      }
+    },
+    "xgb__C_plus_schedule": {
+      "kind": "model",
+      "family": "xgb",
+      "feature_set": "C_plus_schedule",
+      "deployable": true,
+      "description": "XGBoost on C_plus_schedule",
+      "features": [
+        "min_batch_time",
+        "start_hour",
+        "is_weekend",
+        "operator"
+      ],
+      "cv": {
+        "mae": 20.26909788031327,
+        "rmse": 25.918758264955812,
+        "r2": 0.22758977882566098,
+        "mae_sd": 1.3960349868699014,
+        "rmse_sd": 2.048082283696307,
+        "r2_sd": 0.12672831571627405,
+        "mae_se": 2.4436528683106022
+      },
+      "loo": {
+        "mae": 19.024871424624795,
+        "rmse": 24.195651571312045,
+        "r2": 0.33084655975113053
+      },
+      "walk": {
+        "mae": 23.40116924709744,
+        "rmse": 32.57201499650814,
+        "r2": 0.1940896819383222
+      }
+    },
+    "linear__D_plus_history": {
+      "kind": "model",
+      "family": "linear",
+      "feature_set": "D_plus_history",
+      "deployable": false,
+      "description": "Linear Regression on D_plus_history",
+      "features": [
+        "min_batch_time",
+        "start_hour",
+        "is_weekend",
+        "changeover",
+        "run_position",
+        "operator_handover",
+        "prev_batch_excess_min",
+        "operator"
+      ],
+      "cv": {
+        "mae": 22.30556853458574,
+        "rmse": 27.419142930369276,
+        "r2": 0.1380619963076764,
+        "mae_sd": 1.32483714447909,
+        "rmse_sd": 1.5504449884462859,
+        "r2_sd": 0.09761053448765983,
+        "mae_se": 2.3107944848583415
+      },
+      "loo": {
+        "mae": 20.85347472963139,
+        "rmse": 25.547451824113427,
+        "r2": 0.2539872514860809
+      },
+      "walk": {
+        "mae": 30.903646866140363,
+        "rmse": 35.820415411581706,
+        "r2": 0.025327528500631247
+      }
+    },
+    "ridge__D_plus_history": {
+      "kind": "model",
+      "family": "ridge",
+      "feature_set": "D_plus_history",
+      "deployable": false,
+      "description": "Ridge Regression on D_plus_history",
+      "features": [
+        "min_batch_time",
+        "start_hour",
+        "is_weekend",
+        "changeover",
+        "run_position",
+        "operator_handover",
+        "prev_batch_excess_min",
+        "operator"
+      ],
+      "cv": {
+        "mae": 20.550095250125032,
+        "rmse": 25.26235798235164,
+        "r2": 0.26888152597461284,
+        "mae_sd": 1.2237917127965483,
+        "rmse_sd": 1.2375050493050144,
+        "r2_sd": 0.07231145523850831,
+        "mae_se": 2.25034539010707
+      },
+      "loo": {
+        "mae": 19.767064859851224,
+        "rmse": 24.242026340679256,
+        "r2": 0.32827902607117243
+      },
+      "walk": {
+        "mae": 24.926798384666014,
+        "rmse": 30.12515084027349,
+        "r2": 0.31062437387381203
+      }
+    },
+    "tree__D_plus_history": {
+      "kind": "model",
+      "family": "tree",
+      "feature_set": "D_plus_history",
+      "deployable": false,
+      "description": "Decision Tree on D_plus_history",
+      "features": [
+        "min_batch_time",
+        "start_hour",
+        "is_weekend",
+        "changeover",
+        "run_position",
+        "operator_handover",
+        "prev_batch_excess_min",
+        "operator"
+      ],
+      "cv": {
+        "mae": 24.369027631724997,
+        "rmse": 31.49028697689527,
+        "r2": -0.1409446315070435,
+        "mae_sd": 1.644573163672328,
+        "rmse_sd": 2.6262794755127525,
+        "r2_sd": 0.1850774087478235,
+        "mae_se": 2.644747561714062
+      },
+      "loo": {
+        "mae": 21.948707213838794,
+        "rmse": 27.07458042676838,
+        "r2": 0.16213404972237344
+      },
+      "walk": {
+        "mae": 30.914153439153438,
+        "rmse": 43.2800624908152,
+        "r2": -0.42289620888587254
+      }
+    },
+    "rf__D_plus_history": {
+      "kind": "model",
+      "family": "rf",
+      "feature_set": "D_plus_history",
+      "deployable": false,
+      "description": "Random Forest on D_plus_history",
+      "features": [
+        "min_batch_time",
+        "start_hour",
+        "is_weekend",
+        "changeover",
+        "run_position",
+        "operator_handover",
+        "prev_batch_excess_min",
+        "operator"
+      ],
+      "cv": {
+        "mae": 21.100261284420988,
+        "rmse": 27.898387855787824,
+        "r2": 0.10706212174827287,
+        "mae_sd": 1.1641369974933797,
+        "rmse_sd": 1.7454414301507348,
+        "r2_sd": 0.11380207377333948,
+        "mae_se": 2.862078303770074
+      },
+      "loo": {
+        "mae": 19.866695923625596,
+        "rmse": 25.92619317684958,
+        "r2": 0.2317039918556728
+      },
+      "walk": {
+        "mae": 26.80730716102163,
+        "rmse": 38.156217247855295,
+        "r2": -0.1059311471969755
+      }
+    },
+    "xgb__D_plus_history": {
+      "kind": "model",
+      "family": "xgb",
+      "feature_set": "D_plus_history",
+      "deployable": false,
+      "description": "XGBoost on D_plus_history",
+      "features": [
+        "min_batch_time",
+        "start_hour",
+        "is_weekend",
+        "changeover",
+        "run_position",
+        "operator_handover",
+        "prev_batch_excess_min",
+        "operator"
+      ],
+      "cv": {
+        "mae": 20.58062612633956,
+        "rmse": 27.123135934841912,
+        "r2": 0.15416855379083583,
+        "mae_sd": 1.539744022446692,
+        "rmse_sd": 2.1367123016566256,
+        "r2_sd": 0.13851986910315367,
+        "mae_se": 2.687956576760525
+      },
+      "loo": {
+        "mae": 19.211462522807874,
+        "rmse": 25.44530142173814,
+        "r2": 0.2599411251425999
+      },
+      "walk": {
+        "mae": 25.455694834391277,
+        "rmse": 34.966898901838604,
+        "r2": 0.07122247051801012
+      }
+    }
+  },
+  "leakage_demo": {
+    "cv": {
+      "mae": 1.0153281724150906e-14,
+      "rmse": 1.5227670190042305e-14,
+      "r2": 1.0,
+      "mae_sd": 2.723285075832042e-15,
+      "rmse_sd": 3.0770221494477308e-15,
+      "r2_sd": 0.0,
+      "mae_se": 8.439048408998873e-16
+    },
+    "loo": {
+      "mae": 1.1032110897327871e-14,
+      "rmse": 1.617824911890435e-14,
+      "r2": 1.0
+    },
+    "walk": {
+      "mae": 2.1111111111111214,
+      "rmse": 8.956685895029599,
+      "r2": 0.9390614449696152
+    }
+  },
+  "context": {
+    "total_actual_min": 3858.0,
+    "total_standard_min": 2470.0,
+    "overall_efficiency_pct": 64.02280974598239,
+    "total_excess_min": 1388.0,
+    "total_downtime_min": 1388.0,
+    "batches_where_downtime_equals_excess": 38,
+    "efficiency_by_operator": [
+      {
+        "operator": "Charlie",
+        "batches": 11,
+        "actual_min": 1158.0,
+        "standard_min": 774,
+        "downtime_min": 384.0,
+        "mean_actual": 105.27,
+        "mean_excess": 34.91,
+        "efficiency_pct": 66.84
+      },
+      {
+        "operator": "Dee",
+        "batches": 11,
+        "actual_min": 1030.0,
+        "standard_min": 660,
+        "downtime_min": 370.0,
+        "mean_actual": 93.64,
+        "mean_excess": 33.64,
+        "efficiency_pct": 64.08
+      },
+      {
+        "operator": "Dennis",
+        "batches": 8,
+        "actual_min": 820.0,
+        "standard_min": 518,
+        "downtime_min": 302.0,
+        "mean_actual": 102.5,
+        "mean_excess": 37.75,
+        "efficiency_pct": 63.17
+      },
+      {
+        "operator": "Mac",
+        "batches": 8,
+        "actual_min": 850.0,
+        "standard_min": 518,
+        "downtime_min": 332.0,
+        "mean_actual": 106.25,
+        "mean_excess": 41.5,
+        "efficiency_pct": 60.94
+      }
+    ],
+    "efficiency_by_product": [
+      {
+        "product": "CO-2L",
+        "batches": 5,
+        "actual_min": 767.0,
+        "standard_min": 490,
+        "downtime_min": 277.0,
+        "mean_actual": 153.4,
+        "mean_excess": 55.4,
+        "efficiency_pct": 63.89
+      },
+      {
+        "product": "CO-600",
+        "batches": 15,
+        "actual_min": 1394.0,
+        "standard_min": 900,
+        "downtime_min": 494.0,
+        "mean_actual": 92.93,
+        "mean_excess": 32.93,
+        "efficiency_pct": 64.56
+      },
+      {
+        "product": "DC-600",
+        "batches": 4,
+        "actual_min": 355.0,
+        "standard_min": 240,
+        "downtime_min": 115.0,
+        "mean_actual": 88.75,
+        "mean_excess": 28.75,
+        "efficiency_pct": 67.61
+      },
+      {
+        "product": "LE-600",
+        "batches": 6,
+        "actual_min": 529.0,
+        "standard_min": 360,
+        "downtime_min": 169.0,
+        "mean_actual": 88.17,
+        "mean_excess": 28.17,
+        "efficiency_pct": 68.05
+      },
+      {
+        "product": "OR-600",
+        "batches": 1,
+        "actual_min": 135.0,
+        "standard_min": 60,
+        "downtime_min": 75.0,
+        "mean_actual": 135.0,
+        "mean_excess": 75.0,
+        "efficiency_pct": 44.44
+      },
+      {
+        "product": "RB-600",
+        "batches": 7,
+        "actual_min": 678.0,
+        "standard_min": 420,
+        "downtime_min": 258.0,
+        "mean_actual": 96.86,
+        "mean_excess": 36.86,
+        "efficiency_pct": 61.95
+      }
+    ]
+  },
+  "quality_checks": [
+    {
+      "check": "38 batches, 4 operators, 6 products, 12 factors",
+      "passed": true,
+      "detail": "38 batches, 4 operators, 6 products, 12 factors"
+    },
+    {
+      "check": "No duplicate batch IDs (Line productivity)",
+      "passed": true,
+      "detail": "0 duplicates"
+    },
+    {
+      "check": "No duplicate batch IDs (Line downtime)",
+      "passed": true,
+      "detail": "0 duplicate keys"
+    },
+    {
+      "check": "Same batch IDs in both tables",
+      "passed": true,
+      "detail": "0 IDs differ"
+    },
+    {
+      "check": "Every product ID exists in Products",
+      "passed": true,
+      "detail": "0 unknown"
+    },
+    {
+      "check": "Downtime columns are exactly the factor IDs",
+      "passed": true,
+      "detail": "[1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]"
+    },
+    {
+      "check": "No missing values in Line productivity",
+      "passed": true,
+      "detail": "0 missing cells"
+    },
+    {
+      "check": "Excel time artefact found and handled",
+      "passed": true,
+      "detail": "1 End Time cell(s) stored as 1900-01-01 datetime; clock time extracted"
+    },
+    {
+      "check": "Midnight-crossing batches handled",
+      "passed": true,
+      "detail": "1 batch(es): [422148]"
+    },
+    {
+      "check": "All durations positive and plausible (< 6 h)",
+      "passed": true,
+      "detail": "min 60, max 205 minutes"
+    },
+    {
+      "check": "No negative excess time (no batch faster than its minimum)",
+      "passed": true,
+      "detail": "min excess 0"
+    },
+    {
+      "check": "Batch IDs are in clock order",
+      "passed": true,
+      "detail": "batch IDs increase with date + start time (used for previous-batch features)"
+    },
+    {
+      "check": "Blank downtime rows correspond to zero-excess batches",
+      "passed": true,
+      "detail": "3 batches with no downtime entries vs 3 batches with zero excess: blank = 0 minutes is supported"
+    },
+    {
+      "check": "Recorded downtime reconciles with excess time",
+      "passed": true,
+      "detail": "downtime - excess = 0 for 38/38 batches (total downtime 1388 min, total excess 1388 min)"
+    },
+    {
+      "check": "Date field consistent with start time chain",
+      "passed": false,
+      "detail": "batch(es) [422148] start exactly 24 h after the previous batch ended: the Date appears to be the day the batch finished, not started. Duration is unaffected (computed from clock times); no feature uses the day of these batches"
+    }
+  ],
+  "feature_decisions": [
+    [
+      "min_batch_time",
+      "INCLUDE (sets A-D)",
+      "Standard time for the product, known before production. Also encodes bottle size: 60 min = 600 ml, 98 min = 2 L (perfectly collinear with size)."
+    ],
+    [
+      "size / size_litres",
+      "EXCLUDE",
+      "Redundant: identical to min_batch_time in this data (every 600 ml product is 60 min, the only 2 L product is 98 min)."
+    ],
+    [
+      "flavor",
+      "EXCLUDE",
+      "5 flavours over 38 batches (Orange has 1 batch); flavour adds no information beyond product and cannot be estimated reliably. Tested in the notebook ablation."
+    ],
+    [
+      "product",
+      "EXCLUDE (as ID)",
+      "Six levels, one with a single batch; its measurable effect is already carried by min_batch_time. Used for grouping and reporting only."
+    ],
+    [
+      "operator",
+      "INCLUDE (sets B-D)",
+      "Rostered before the batch. Confounded with product (e.g. Mac never ran CO-600) so any effect is not a performance judgement of the person."
+    ],
+    [
+      "start_hour",
+      "INCLUDE (sets C-D)",
+      "Planned start time of day, known in advance (captures shift / fatigue patterns if any)."
+    ],
+    [
+      "is_weekend",
+      "INCLUDE (sets C-D)",
+      "Known from the production date. Day-of-week as a number is not used (only 5 distinct dates)."
+    ],
+    [
+      "changeover",
+      "INCLUDE (set D)",
+      "1 when the product differs from the previous batch; known from the production plan. Needs line context, so not deployable via the API."
+    ],
+    [
+      "run_position",
+      "INCLUDE (set D)",
+      "Position of the batch inside a run of the same product (1 = first). Known from the plan. Needs line context."
+    ],
+    [
+      "operator_handover",
+      "INCLUDE (set D)",
+      "1 when the operator differs from the previous batch. Known from the roster. Needs line context."
+    ],
+    [
+      "prev_batch_excess_min",
+      "INCLUDE (set D)",
+      "Excess minutes of the previous batch: known the moment the next batch starts (0 for the first batch). Needs line context."
+    ],
+    [
+      "batch (ID)",
+      "EXCLUDE",
+      "Sequential identifier = a proxy for calendar time. It has no causal meaning and would not generalise."
+    ],
+    [
+      "date",
+      "EXCLUDE",
+      "Only 5 dates; would let a model memorise days. is_weekend keeps the useful part."
+    ],
+    [
+      "end_time / duration_min",
+      "EXCLUDE (target / leakage)",
+      "duration_min is the target; end time is only known after the batch finishes."
+    ],
+    [
+      "excess_min / efficiency_pct",
+      "EXCLUDE (leakage)",
+      "Computed from the target."
+    ],
+    [
+      "downtime minutes (any factor, total, operator-error)",
+      "EXCLUDE (leakage)",
+      "Recorded after the batch. In this data excess_min equals recorded downtime for all 38 batches, so duration = min_batch_time + downtime exactly: a model that sees downtime is not predicting, it is subtracting."
+    ]
+  ],
+  "model_card_path": "models/model_card.json"
+}
